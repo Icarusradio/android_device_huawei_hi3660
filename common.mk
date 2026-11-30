@@ -377,8 +377,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     WifiOverlay
 
+ifeq ($(TARGET_PRODUCT),lineage_mediapadm5lte)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/resources/wifi/hostapd_hisi.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/hostapd_hisi.conf
+else
+PRODUCT_PACKAGES += init.connectivity.hi3660-wifi-hidl.rc
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/resources/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
+endif
 
 PRODUCT_GMS_CLIENTID_BASE := android-huawei
 
